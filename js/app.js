@@ -264,6 +264,9 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea')) return;
     if (!started) {
+      // En la portada también valen la pantalla completa y el silencio
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (e.key === 'm' || e.key === 'M') { setMuteUI(AudioManager.toggleMute()); return; }
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startBtn.click(); }
       return;
     }

@@ -264,6 +264,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: absolute; inset: 7%;
   width: 86%; height: 86%;
   object-fit: cover;
+  object-position: var(--pos, 50% 50%);   /* encuadre de cada foto */
   border-radius: 50%;
   filter: grayscale(1) contrast(1.15) brightness(0.92) sepia(0.45) hue-rotate(118deg) saturate(2.6);
   box-shadow: 0 0 0 1px var(--line), 0 0 26px rgba(16,238,200,0.18);
@@ -489,6 +490,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--z);
 }
 .pista__txt { margin: 0; font-size: 0.68rem; line-height: 1.6; color: var(--ink-dim); }
+.pista__lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+.pista__lista li {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.68rem; line-height: 1.5; color: var(--ink-dim);
+}
+.pista__lista li:first-child { padding-top: 0; border-top: 0; }
 .pista::after {
   content: ""; position: absolute; top: 50%; width: clamp(14px, 2vw, 28px); height: 1px;
   background: var(--z); opacity: 0.8;

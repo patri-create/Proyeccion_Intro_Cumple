@@ -637,7 +637,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ================== 08 · INSTRUCCIONES EXTRA ================== */
 .extras {
   display: grid; gap: clamp(12px, 1.8vw, 22px);
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   margin-top: 2.4rem;
 }
 .extra {
@@ -648,6 +648,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   text-align: left;
 }
+/* Sin esto, el bloque de texto no puede encoger por debajo de su palabra
+   más larga ("Avituallamiento") y se sale de la caja. */
+.extra > div { min-width: 0; }
 .extra__icon { flex: 0 0 auto; width: clamp(32px, 3.6vw, 44px); color: var(--accent); }
 .extra__icon svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .extra--warm .extra__icon { color: var(--accent-2); }
@@ -655,6 +658,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   font-size: clamp(0.96rem, 1.5vw, 1.1rem);
   letter-spacing: 0.12em; text-transform: uppercase;
+  overflow-wrap: anywhere;   /* palabras largas parten en vez de desbordar */
+  hyphens: auto;
 }
 .extra__text {
   margin: 0.4rem 0 0;
